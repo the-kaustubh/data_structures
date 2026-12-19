@@ -50,12 +50,29 @@ Node deletePositionLL(Node start, int pos) {
   /*
     delete a Node from Given position.
   */
-  Node temp1 = start, temp2;
-  for(int i = 1; i < pos; i++) temp1 = temp1->next;
-  temp2 = temp1->next->next;
-  free(temp1->next);
-  temp1->next = temp2;
-  return start;
+    if (start == NULL || pos <= 0) {
+        return start;
+    }
+
+    if (pos == 1) {
+        Node temp = start->next;
+        free(start);
+        return temp;
+    }
+
+    Node temp1 = start;
+    for (int i = 1; i < pos - 1 && temp1->next != NULL; i++) {
+        temp1 = temp1->next;
+    }
+
+    if (temp1->next == NULL) {
+        return start;
+    }
+
+    Node temp2 = temp1->next;
+    temp1->next = temp2->next;
+    free(temp2);
+    return start;
 }
 
 void freeLL(Node n) {
